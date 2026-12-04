@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Rankings - AI Resume Analyzer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">AI Resume Analyzer</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="upload.html">Upload Resumes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="requirements.html">Job Requirements</a></li>
+                    <li class="nav-item"><a class="nav-link" href="analysis.html">Analysis</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="rankings.html">Rankings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="model.html">Model Performance</a></li>
+                    <li class="nav-item"><a class="nav-link" href="export.html">Export</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="mb-4">Candidate Rankings</h1>
+                <p class="text-muted">View ranked candidates based on job requirements match.</p>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">Filters</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label class="form-label">Category</label>
+                                <select class="form-select" id="filter-category">
+                                    <option value="">All Categories</option>
+                                    <option value="Strongly Recommended">Strongly Recommended</option>
+                                    <option value="Recommended">Recommended</option>
+                                    <option value="Consider">Consider</option>
+                                    <option value="Low Match">Low Match</option>
+                                    <option value="Not Recommended">Not Recommended</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Min Score</label>
+                                <input type="number" class="form-control" id="filter-min-score" min="0" max="100" placeholder="0">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Min Experience</label>
+                                <input type="number" class="form-control" id="filter-min-experience" min="0" step="0.5" placeholder="0">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Search</label>
+                                <input type="text" class="form-control" id="filter-search" placeholder="Search by name or skill...">
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <button id="apply-filters-btn" class="btn btn-primary">
+                                    <i class="bi bi-funnel"></i> Apply Filters
+                                </button>
+                                <button id="reset-filters-btn" class="btn btn-secondary">
+                                    <i class="bi bi-x-circle"></i> Reset
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rankings Table -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="card-title mb-0">Ranked Candidates</h5>
+                        <div>
+                            <button id="compare-btn" class="btn btn-outline-primary btn-sm" disabled>
+                                <i class="bi bi-arrows-collapse"></i> Compare Selected
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover" id="rankings-table">
+                                <thead>
+                                    <tr>
+                                        <th><input type="checkbox" id="select-all"></th>
+                                        <th>Rank</th>
+                                        <th>Candidate</th>
+                                        <th>Predicted Role</th>
+                                        <th>Score</th>
+                                        <th>Skills Match</th>
+                                        <th>Experience</th>
+                                        <th>Category</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="rankings-table-body">
+                                    <tr>
+                                        <td colspan="9" class="text-center text-muted">
+                                            No candidates analyzed yet. Complete the analysis to view rankings.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Candidate Details Modal -->
+    <div class="modal fade" id="candidateModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Candidate Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="candidate-modal-body">
+                    <!-- Candidate details will be loaded here -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="mt-5 py-3 bg-light">
+        <div class="container text-center">
+            <p class="mb-0">AI Resume Analyzer &copy; 2024 | Machine Learning Project</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/rankings.js"></script>
+</body>
+</html>

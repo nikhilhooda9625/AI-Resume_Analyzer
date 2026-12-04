@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Requirements - AI Resume Analyzer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">AI Resume Analyzer</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="upload.html">Upload Resumes</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="requirements.html">Job Requirements</a></li>
+                    <li class="nav-item"><a class="nav-link" href="analysis.html">Analysis</a></li>
+                    <li class="nav-item"><a class="nav-link" href="rankings.html">Rankings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="model.html">Model Performance</a></li>
+                    <li class="nav-item"><a class="nav-link" href="export.html">Export</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="mb-4">Job Requirements</h1>
+                <p class="text-muted">Define the requirements for the job position you want to fill.</p>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">Job Role Selection</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="requirements-form">
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label for="job-role" class="form-label">Job Role</label>
+                                    <select class="form-select" id="job-role" required>
+                                        <option value="">Select a job role...</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="custom-role" class="form-label">Or Enter Custom Role</label>
+                                    <input type="text" class="form-control" id="custom-role" placeholder="e.g., Senior Python Developer">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label for="required-skills" class="form-label">Required Skills</label>
+                                    <textarea class="form-control" id="required-skills" rows="4" 
+                                              placeholder="Enter skills (one per line)&#10;Python&#10;Machine Learning&#10;SQL&#10;TensorFlow"></textarea>
+                                    <small class="text-muted">Enter one skill per line</small>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-4">
+                                    <label for="min-experience" class="form-label">Minimum Experience (Years)</label>
+                                    <input type="number" class="form-control" id="min-experience" min="0" step="0.5" value="0">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="min-salary" class="form-label">Minimum Salary (LPA)</label>
+                                    <input type="number" class="form-control" id="min-salary" min="0" value="0">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="max-salary" class="form-label">Maximum Salary (LPA)</label>
+                                    <input type="number" class="form-control" id="max-salary" min="0" value="50">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label for="education" class="form-label">Education Requirement</label>
+                                    <select class="form-select" id="education">
+                                        <option value="">Any</option>
+                                        <option value="High School">High School</option>
+                                        <option value="Diploma">Diploma</option>
+                                        <option value="Bachelor's">Bachelor's</option>
+                                        <option value="Master's">Master's</option>
+                                        <option value="PhD">PhD</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="location" class="form-label">Preferred Location</label>
+                                    <input type="text" class="form-control" id="location" placeholder="e.g., Bangalore, Mumbai">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label for="additional-requirements" class="form-label">Additional Requirements</label>
+                                    <textarea class="form-control" id="additional-requirements" rows="3" 
+                                              placeholder="Any other requirements (certifications, languages, etc.)"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <h6>Scoring Weights (Optional)</h6>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <label class="form-label small">Skill Match</label>
+                                        <input type="number" class="form-control form-control-sm" id="weight-skill" value="35" min="0" max="100">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label small">Experience</label>
+                                        <input type="number" class="form-control form-control-sm" id="weight-experience" value="25" min="0" max="100">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label small">Job Role Relevance</label>
+                                        <input type="number" class="form-control form-control-sm" id="weight-role" value="15" min="0" max="100">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label small">Education</label>
+                                        <input type="number" class="form-control form-control-sm" id="weight-education" value="10" min="0" max="100">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex gap-2">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="bi bi-save"></i> Save Requirements
+                                </button>
+                                <a href="analysis.html" class="btn btn-success btn-lg">
+                                    <i class="bi bi-arrow-right"></i> Proceed to Analysis
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="mt-5 py-3 bg-light">
+        <div class="container text-center">
+            <p class="mb-0">AI Resume Analyzer &copy; 2024 | Machine Learning Project</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/requirements.js"></script>
+</body>
+</html>

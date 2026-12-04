@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Resumes - AI Resume Analyzer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">AI Resume Analyzer</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="upload.html">Upload Resumes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="requirements.html">Job Requirements</a></li>
+                    <li class="nav-item"><a class="nav-link" href="analysis.html">Analysis</a></li>
+                    <li class="nav-item"><a class="nav-link" href="rankings.html">Rankings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="model.html">Model Performance</a></li>
+                    <li class="nav-item"><a class="nav-link" href="export.html">Export</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="mb-4">Upload Resumes</h1>
+                <p class="text-muted">Upload up to 50 resumes in PDF, DOCX, or TXT format for analysis.</p>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">Select Resume Files</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="upload-area" class="upload-area">
+                            <div class="upload-content">
+                                <i class="bi bi-cloud-upload upload-icon"></i>
+                                <h4>Drag & Drop Files Here</h4>
+                                <p class="text-muted">or click to browse</p>
+                                <p class="text-muted small">Supported formats: PDF, DOCX, TXT (Max 50 files)</p>
+                            </div>
+                            <input type="file" id="file-input" multiple accept=".pdf,.docx,.txt" style="display: none;">
+                        </div>
+
+                        <div id="file-list" class="mt-4" style="display: none;">
+                            <h5>Selected Files (<span id="file-count">0</span>/50)</h5>
+                            <ul class="list-group" id="file-list-items"></ul>
+                        </div>
+
+                        <div class="mt-4">
+                            <button id="upload-btn" class="btn btn-primary btn-lg" disabled>
+                                <i class="bi bi-upload"></i> Upload & Parse Resumes
+                            </button>
+                            <button id="clear-btn" class="btn btn-secondary btn-lg ms-2" disabled>
+                                <i class="bi bi-x-circle"></i> Clear All
+                            </button>
+                        </div>
+
+                        <div id="upload-progress" class="mt-4" style="display: none;">
+                            <div class="progress">
+                                <div id="progress-bar" class="progress-bar progress-bar-striped progress-bar-animated" 
+                                     role="progressbar" style="width: 0%">0%</div>
+                            </div>
+                            <p class="mt-2 text-muted" id="progress-text">Uploading...</p>
+                        </div>
+
+                        <div id="upload-results" class="mt-4" style="display: none;">
+                            <div class="alert alert-success">
+                                <h5>Upload Complete!</h5>
+                                <p id="upload-summary"></p>
+                            </div>
+                            <div id="upload-errors" class="alert alert-warning" style="display: none;">
+                                <h5>Some files failed to process:</h5>
+                                <ul id="error-list"></ul>
+                            </div>
+                            <a href="requirements.html" class="btn btn-success">
+                                <i class="bi bi-arrow-right"></i> Next: Set Job Requirements
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="mt-5 py-3 bg-light">
+        <div class="container text-center">
+            <p class="mb-0">AI Resume Analyzer &copy; 2024 | Machine Learning Project</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/upload.js"></script>
+</body>
+</html>

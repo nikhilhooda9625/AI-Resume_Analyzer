@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Performance - AI Resume Analyzer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">AI Resume Analyzer</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="upload.html">Upload Resumes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="requirements.html">Job Requirements</a></li>
+                    <li class="nav-item"><a class="nav-link" href="analysis.html">Analysis</a></li>
+                    <li class="nav-item"><a class="nav-link" href="rankings.html">Rankings</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="model.html">Model Performance</a></li>
+                    <li class="nav-item"><a class="nav-link" href="export.html">Export</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="mb-4">ML Model Performance</h1>
+                <p class="text-muted">View machine learning model evaluation metrics and performance.</p>
+            </div>
+        </div>
+
+        <!-- Model Status -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">Model Status</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="model-status-content">
+                            <div class="alert alert-warning">
+                                <h5>Model Not Trained</h5>
+                                <p>The ML model has not been trained yet. Train the model to see performance metrics.</p>
+                                <button id="train-model-btn" class="btn btn-primary">
+                                    <i class="bi bi-cpu"></i> Train Model
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Performance Metrics -->
+        <div class="row mb-4" id="performance-metrics" style="display: none;">
+            <div class="col-md-3">
+                <div class="card stats-card bg-primary text-white">
+                    <div class="card-body">
+                        <h6>Accuracy</h6>
+                        <h2 id="metric-accuracy">0%</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stats-card bg-success text-white">
+                    <div class="card-body">
+                        <h6>Precision</h6>
+                        <h2 id="metric-precision">0%</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stats-card bg-info text-white">
+                    <div class="card-body">
+                        <h6>Recall</h6>
+                        <h2 id="metric-recall">0%</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stats-card bg-warning text-white">
+                    <div class="card-body">
+                        <h6>F1-Score</h6>
+                        <h2 id="metric-f1">0%</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Model Comparison -->
+        <div class="row mb-4" id="model-comparison" style="display: none;">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">Model Comparison</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="modelComparisonChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Confusion Matrix -->
+        <div class="row mb-4" id="confusion-matrix-section" style="display: none;">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">Confusion Matrix</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="confusionMatrixChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Training Details -->
+        <div class="row mb-4" id="training-details" style="display: none;">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">Training Details</h5>
+                    </div>
+                    <div class="card-body">
+                        <table class="table">
+                            <tbody>
+                                <tr>
+                                    <th>Dataset</th>
+                                    <td>AI_Resume_Analyzer_Enhanced_Dataset.csv</td>
+                                </tr>
+                                <tr>
+                                    <th>Training Samples</th>
+                                    <td id="training-samples">0</td>
+                                </tr>
+                                <tr>
+                                    <th>Test Samples</th>
+                                    <td id="test-samples">0</td>
+                                </tr>
+                                <tr>
+                                    <th>Number of Classes</th>
+                                    <td id="num-classes">0</td>
+                                </tr>
+                                <tr>
+                                    <th>Best Model</th>
+                                    <td id="best-model">-</td>
+                                </tr>
+                                <tr>
+                                    <th>Training Time</th>
+                                    <td id="training-time">-</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Retrain Button -->
+        <div class="row" id="retrain-section" style="display: none;">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <button id="retrain-model-btn" class="btn btn-warning">
+                            <i class="bi bi-arrow-clockwise"></i> Retrain Model
+                        </button>
+                        <p class="text-muted small mt-2">
+                            Retraining will use the current dataset and may take several minutes.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="mt-5 py-3 bg-light">
+        <div class="container text-center">
+            <p class="mb-0">AI Resume Analyzer &copy; 2024 | Machine Learning Project</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/model.js"></script>
+</body>
+</html>
